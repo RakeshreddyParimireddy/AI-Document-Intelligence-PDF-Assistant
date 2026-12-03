@@ -17,5 +17,12 @@ def run_llm(task):
             status_code=429,
             detail="The AI is busy right now (free plan limit). Please try again in a minute.",
         )
-    except llm.LLMServiceError:
-        raise HTTPException(status_code=502, detail="The AI service failed. Please try again.")
+    except llm.LLMSetupError as error:
+        # The server's AI settings are wrong; retrying won't help, so say exactly what to fix
+        raise HTTPException(
+            status_code=503, detail=f"The AI isn't set up correctly on this server: {error}"
+        )
+    except llm.LLMServiceError as error:
+        raise HTTPException(
+            status_code=502, detail=f"The AI service failed ({error}). Please try again."
+        )

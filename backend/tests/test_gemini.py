@@ -26,6 +26,17 @@ class FakeGemini:
             raise genai_errors.ClientError(
                 429, {"error": {"message": "quota exceeded", "status": "RESOURCE_EXHAUSTED"}}
             )
+        if data == "bad-key":
+            raise genai_errors.ClientError(400, {"error": {
+                "message": "API key not valid. Please pass a valid API key.",
+                "status": "INVALID_ARGUMENT",
+            }})
+        if data == "unknown-model":
+            raise genai_errors.ClientError(404, {"error": {
+                "message": "models/old-model is not found", "status": "NOT_FOUND",
+            }})
+        if data == "network-error":
+            raise ConnectionError("connection reset")
         if data == "server-error":
             raise genai_errors.ServerError(500, {"error": {"message": "boom", "status": "INTERNAL"}})
         if data == "blocked":
@@ -119,6 +130,33 @@ def test_server_error_gives_502(client, make_user, upload, fake_gemini):
     headers = make_user()
     chat_id, _ = new_chat_with(client, headers, upload, INVOICE_PAGES)
     assert ask(client, headers, chat_id, "What is the total?").status_code == 502
+
+
+def test_network_error_gives_502(client, make_user, upload, fake_gemini):
+    fake_gemini(lambda prompt: "network-error")
+    headers = make_user()
+    chat_id, _ = new_chat_with(client, headers, upload, INVOICE_PAGES)
+    assert ask(client, headers, chat_id, "What is the total?").status_code == 502
+
+
+@pytest.mark.parametrize("problem, words", [
+    ("bad-key", "API key (LLM_API_KEY) was rejected"),
+    ("unknown-model", "check LLM_MODEL"),
+])
+def test_setup_problems_say_what_to_fix(client, make_user, upload, fake_gemini, problem, words):
+    fake_gemini(lambda prompt: problem)
+    headers = make_user()
+    chat_id, doc_id = new_chat_with(client, headers, upload, INVOICE_PAGES)
+
+    response = ask(client, headers, chat_id, "What is the total?")
+    assert response.status_code == 503
+    assert words in response.json()["detail"]
+    assert client.post(f"/api/documents/{doc_id}/summarize", headers=headers).status_code == 503
+
+
+def test_api_key_spaces_and_quotes_are_removed(monkeypatch):
+    monkeypatch.setattr(get_settings(), "llm_api_key", ' "my-key"\n')
+    assert llm._api_key() == "my-key"
 
 
 def test_summary_and_extract(client, make_user, upload, fake_gemini):

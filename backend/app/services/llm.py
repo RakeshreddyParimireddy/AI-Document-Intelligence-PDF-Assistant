@@ -11,7 +11,6 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 import anthropic
-import httpx
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types as genai_types
@@ -42,6 +41,36 @@ class LLMServiceError(Exception):
 
 class LLMRateLimitError(LLMServiceError):
     """Too many requests for now (common on free plans). Trying again later works."""
+
+
+class LLMSetupError(LLMServiceError):
+    """The provider rejected our settings (bad API key, unknown model, no access).
+
+    Trying again won't help: LLM_API_KEY / LLM_MODEL on the server must be fixed.
+    The message says what is wrong, in plain words, without the key itself.
+    """
+
+
+def _provider_message(error: Exception) -> str:
+    """The short human-readable reason inside a provider's error, if there is one."""
+    # Gemini errors have .message; Anthropic errors keep the JSON reply in .body
+    message = getattr(error, "message", None)
+    body = getattr(error, "body", None)
+    if isinstance(body, dict):
+        message = (body.get("error") or {}).get("message") or message
+    return str(message or error)[:300]
+
+
+def _setup_error(provider: str, status: int | None, error: Exception) -> LLMSetupError | None:
+    """Turn 'your key/model is wrong' replies into LLMSetupError. Returns None otherwise."""
+    reason = _provider_message(error)
+    if status in (401, 403) or "api key" in reason.lower():
+        hint = "the API key (LLM_API_KEY) was rejected"
+    elif status == 404:
+        hint = f"the model '{current_model()}' was not found (check LLM_MODEL)"
+    else:
+        return None
+    return LLMSetupError(f"{provider}: {hint}. Details: {reason}")
 
 
 @dataclass
@@ -79,7 +108,8 @@ def current_model() -> str:
 
 
 def _api_key() -> str:
-    api_key = get_settings().llm_api_key
+    # strip(): a space or newline pasted along with the key makes it invalid
+    api_key = get_settings().llm_api_key.strip().strip('"').strip("'").strip()
     if not api_key:
         raise LLMNotConfiguredError("LLM_API_KEY is not set")
     return api_key
@@ -132,7 +162,11 @@ def _claude_call(system: str, user_message: str, schema: dict, timeout: float) -
         )
     except anthropic.RateLimitError as error:
         raise LLMRateLimitError(str(error)) from error
-    except anthropic.APIError as error:
+    except anthropic.APIStatusError as error:
+        logger.error("Claude call failed: %s", error)
+        setup_error = _setup_error("Claude", error.status_code, error)
+        raise (setup_error or LLMServiceError(_provider_message(error))) from error
+    except anthropic.APIError as error:  # network problems and timeouts
         logger.error("Claude call failed: %s", error)
         raise LLMServiceError(str(error)) from error
 
@@ -170,10 +204,11 @@ def _gemini_call(system: str, user_message: str, schema: dict, timeout: float) -
         if error.code == 429:
             raise LLMRateLimitError(str(error)) from error
         logger.error("Gemini call failed: %s", error)
-        raise LLMServiceError(str(error)) from error
-    except httpx.HTTPError as error:  # network problems and timeouts
-        logger.error("Gemini call failed: %s", error)
-        raise LLMServiceError(str(error)) from error
+        setup_error = _setup_error("Gemini", error.code, error)
+        raise (setup_error or LLMServiceError(_provider_message(error))) from error
+    except Exception as error:  # network problems and timeouts
+        logger.error("Gemini call failed: %s: %s", type(error).__name__, error)
+        raise LLMServiceError(f"Could not reach Gemini ({type(error).__name__})") from error
 
     if response.prompt_feedback and response.prompt_feedback.block_reason:
         return None
