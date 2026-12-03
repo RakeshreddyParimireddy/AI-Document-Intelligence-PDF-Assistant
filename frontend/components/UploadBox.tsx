@@ -62,7 +62,7 @@ export default function UploadBox() {
           setDragging(false);
           handleFiles(e.dataTransfer.files);
         }}
-        className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
+        className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-8 text-center sm:px-6 sm:py-10 transition-colors ${
           dragging
             ? "border-indigo-500 bg-indigo-50"
             : "border-slate-300 bg-white hover:border-indigo-400 hover:bg-slate-50"
@@ -79,7 +79,13 @@ export default function UploadBox() {
         ) : (
           <>
             <p className="font-medium text-slate-700">
-              Drag & drop PDFs here, or <span className="text-indigo-600">browse</span>
+              {/* Phones can't drag & drop files, so they get a simpler message */}
+              <span className="sm:hidden">
+                Tap to <span className="text-indigo-600">choose PDFs</span>
+              </span>
+              <span className="hidden sm:inline">
+                Drag & drop PDFs here, or <span className="text-indigo-600">browse</span>
+              </span>
             </p>
             <p className="mt-1 text-sm text-slate-500">PDF only, up to {MAX_UPLOAD_MB} MB and {MAX_PDF_PAGES} pages each</p>
             <p className="mt-1 text-xs text-amber-700">

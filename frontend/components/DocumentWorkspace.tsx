@@ -60,30 +60,33 @@ export default function DocumentWorkspace({ documentId }: { documentId: number }
     <div className="flex h-full">
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Header: document info, tabs, and (on the Chat tab) chat history */}
-        <header className="border-b border-slate-200 bg-white px-6 pt-4">
+        <header className="border-b border-slate-200 bg-white px-4 pt-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-3">
             <div className="min-w-0 flex-1">
               <Link href="/" className="text-xs font-medium text-slate-400 hover:text-indigo-600">
                 ← Dashboard
               </Link>
-              <div className="mt-0.5 flex items-center gap-3">
-                <h1 className="truncate text-lg font-semibold text-slate-900" title={doc.filename}>
+              <div className="mt-0.5 flex items-center gap-2 sm:gap-3">
+                <h1 className="truncate text-base font-semibold sm:text-lg text-slate-900" title={doc.filename}>
                   {doc.filename}
                 </h1>
                 <StatusBadge status={doc.status} />
                 {doc.status === "ready" && (
-                  <span className="shrink-0 text-sm text-slate-400">{doc.pages} pages</span>
+                  <span className="hidden shrink-0 text-sm text-slate-400 sm:inline">{doc.pages} pages</span>
                 )}
               </div>
             </div>
 
+            {/* On phones the chat picker gets its own full-width row */}
             {tab === "chat" && (
-              <ChatHistoryPicker
-                chats={session.chats}
-                chatId={session.chatId}
-                busy={session.thinking}
-                onOpen={session.openChat}
-              />
+              <div className="flex w-full items-center gap-2 sm:w-auto">
+                <ChatHistoryPicker
+                  chats={session.chats}
+                  chatId={session.chatId}
+                  busy={session.thinking}
+                  onOpen={session.openChat}
+                />
+              </div>
             )}
           </div>
 

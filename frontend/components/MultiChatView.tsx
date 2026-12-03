@@ -55,18 +55,21 @@ export default function MultiChatView() {
   return (
     <div className="flex h-full">
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="space-y-3 border-b border-slate-200 bg-white px-6 py-4">
+        <header className="space-y-3 border-b border-slate-200 bg-white px-4 py-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-3">
             <div className="min-w-0 flex-1">
               <h1 className="text-lg font-semibold text-slate-900">Multi-document chat</h1>
               <p className="text-sm text-slate-500">Ask one question across several documents.</p>
             </div>
-            <ChatHistoryPicker
-              chats={session.chats}
-              chatId={session.chatId}
-              busy={session.thinking}
-              onOpen={startNewChat}
-            />
+            {/* On phones the chat picker gets its own full-width row */}
+            <div className="flex w-full items-center gap-2 sm:w-auto">
+              <ChatHistoryPicker
+                chats={session.chats}
+                chatId={session.chatId}
+                busy={session.thinking}
+                onOpen={startNewChat}
+              />
+            </div>
           </div>
 
           {openChat ? (

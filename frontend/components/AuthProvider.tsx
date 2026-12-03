@@ -59,7 +59,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
 
   if (error) {
     return (
-      <div className="flex h-screen items-center justify-center p-6">
+      <div className="flex h-dvh items-center justify-center p-6">
         <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
       </div>
     );
@@ -67,7 +67,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
 
   if (!user) {
     return (
-      <div className="flex h-screen items-center justify-center">
+      <div className="flex h-dvh items-center justify-center">
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
       </div>
     );

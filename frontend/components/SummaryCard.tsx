@@ -63,7 +63,7 @@ export default function SummaryCard({
   );
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4 p-6">
+    <div className="mx-auto max-w-3xl space-y-4 p-4 sm:p-6">
       {error && (
         <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
@@ -78,7 +78,7 @@ export default function SummaryCard({
           Reading the whole document… this can take up to a minute.
         </div>
       ) : summary ? (
-        <article className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6">
+        <article className="space-y-6 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="text-lg font-semibold text-slate-900">Summary</h2>
@@ -106,7 +106,7 @@ export default function SummaryCard({
           )}
         </article>
       ) : (
-        <div className="rounded-2xl border-2 border-dashed border-slate-300 bg-white p-10 text-center">
+        <div className="rounded-2xl border-2 border-dashed border-slate-300 bg-white p-6 text-center sm:p-10">
           <p className="font-medium text-slate-800">No summary yet</p>
           <p className="mb-4 mt-1 text-sm text-slate-500">
             {disabledReason ?? "Get a short summary and the key points of this document."}

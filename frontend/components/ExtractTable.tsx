@@ -67,9 +67,9 @@ export default function ExtractTable({
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 p-6">
+    <div className="mx-auto max-w-3xl space-y-6 p-4 sm:p-6">
       {/* Field picker */}
-      <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
+      <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">Extract information</h2>
           <p className="text-sm text-slate-500">
@@ -88,8 +88,8 @@ export default function ExtractTable({
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             maxLength={100}
-            placeholder="e.g. Invoice date (press Enter to add)"
-            className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            placeholder="e.g. Invoice date"
+            className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-base text-slate-900 sm:text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
           />
           <button
             type="submit"
@@ -158,7 +158,7 @@ export default function ExtractTable({
       {/* Results */}
       {result && (
         <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-          <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 sm:px-5">
             <h3 className="text-sm font-semibold text-slate-900">Results</h3>
             <button
               type="button"
@@ -169,6 +169,8 @@ export default function ExtractTable({
             </button>
           </div>
           {result.note && <p className="bg-amber-50 px-5 py-2 text-sm text-amber-800">{result.note}</p>}
+          {/* overflow-x-auto: on narrow screens the table scrolls sideways instead of overflowing */}
+          <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
               <tr>
@@ -189,6 +191,7 @@ export default function ExtractTable({
               ))}
             </tbody>
           </table>
+          </div>
         </section>
       )}
     </div>

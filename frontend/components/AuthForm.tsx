@@ -53,7 +53,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
+    <div className="flex min-h-dvh items-center justify-center bg-slate-50 p-4 sm:p-6">
       <div className="w-full max-w-sm">
         <div className="mb-8 flex items-center justify-center gap-2">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 font-bold text-white">
@@ -64,7 +64,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm"
+          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
         >
           <div>
             <h1 className="text-xl font-semibold text-slate-900">{text.title}</h1>
@@ -79,7 +79,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base text-slate-900 sm:py-2 sm:text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             />
           </label>
 
@@ -93,7 +93,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
               autoComplete={mode === "register" ? "new-password" : "current-password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base text-slate-900 sm:py-2 sm:text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             />
             {mode === "register" && (
               <span className="mt-1 block text-xs text-slate-400">At least 8 characters</span>
@@ -109,7 +109,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
+            className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm sm:py-2 font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
           >
             {busy ? text.busy : text.button}
           </button>

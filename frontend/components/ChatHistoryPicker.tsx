@@ -25,7 +25,7 @@ export default function ChatHistoryPicker({
         value={chatId ?? ""}
         onChange={(e) => onOpen(e.target.value ? Number(e.target.value) : null)}
         disabled={busy}
-        className="max-w-56 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700"
+        className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-700 sm:max-w-56 sm:flex-none sm:text-sm"
       >
         {chatId === null && <option value="">New chat</option>}
         {chats.map((chat) => (
@@ -38,7 +38,7 @@ export default function ChatHistoryPicker({
         type="button"
         onClick={() => onOpen(null)}
         disabled={chatId === null || busy}
-        className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+        className="shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
       >
         + New chat
       </button>

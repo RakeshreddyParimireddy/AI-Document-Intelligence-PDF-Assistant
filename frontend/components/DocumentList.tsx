@@ -49,9 +49,9 @@ export default function DocumentList() {
           <tr>
             <th className="px-4 py-3 font-medium">Name</th>
             <th className="px-4 py-3 font-medium">Status</th>
-            <th className="px-4 py-3 font-medium">Pages</th>
-            <th className="px-4 py-3 font-medium">Size</th>
-            <th className="px-4 py-3 font-medium">Uploaded</th>
+            <th className="hidden px-4 py-3 font-medium sm:table-cell">Pages</th>
+            <th className="hidden px-4 py-3 font-medium sm:table-cell">Size</th>
+            <th className="hidden px-4 py-3 font-medium md:table-cell">Uploaded</th>
             <th className="px-4 py-3">
               <span className="sr-only">Actions</span>
             </th>
@@ -60,7 +60,7 @@ export default function DocumentList() {
         <tbody className="divide-y divide-slate-100">
           {documents.map((doc) => (
             <tr key={doc.id} className="hover:bg-slate-50">
-              <td className="max-w-xs truncate px-4 py-3 font-medium" title={doc.filename}>
+              <td className="max-w-[9rem] truncate px-4 py-3 font-medium sm:max-w-xs" title={doc.filename}>
                 <Link href={`/documents/${doc.id}`} className="text-slate-800 hover:text-indigo-600 hover:underline">
                   {doc.filename}
                 </Link>
@@ -68,9 +68,9 @@ export default function DocumentList() {
               <td className="px-4 py-3">
                 <StatusBadge status={doc.status} />
               </td>
-              <td className="px-4 py-3 text-slate-600">{doc.status === "processing" ? "—" : doc.pages}</td>
-              <td className="px-4 py-3 text-slate-600">{formatSize(doc.size_kb)}</td>
-              <td className="px-4 py-3 text-slate-600">{formatDate(doc.uploaded_at)}</td>
+              <td className="hidden px-4 py-3 text-slate-600 sm:table-cell">{doc.status === "processing" ? "—" : doc.pages}</td>
+              <td className="hidden px-4 py-3 text-slate-600 sm:table-cell">{formatSize(doc.size_kb)}</td>
+              <td className="hidden px-4 py-3 text-slate-600 md:table-cell">{formatDate(doc.uploaded_at)}</td>
               <td className="px-4 py-3 text-right">
                 <button
                   type="button"

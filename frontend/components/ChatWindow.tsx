@@ -68,7 +68,7 @@ export default function ChatWindow({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* Messages */}
-      <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
+      <div className="flex-1 space-y-6 overflow-y-auto px-4 py-6 sm:px-6">
         {messages.length === 0 && !thinking && (
           <div className="mx-auto mt-16 max-w-md text-center">
             <p className="text-lg font-medium text-slate-800">{emptyTitle}</p>
@@ -81,7 +81,7 @@ export default function ChatWindow({
         {messages.map((message) =>
           message.role === "user" ? (
             <div key={message.id} className="flex justify-end">
-              <p className="max-w-[80%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-indigo-600 px-4 py-2.5 text-sm text-white">
+              <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-sm sm:max-w-[80%] bg-indigo-600 px-4 py-2.5 text-sm text-white">
                 {message.content}
               </p>
             </div>
@@ -90,8 +90,8 @@ export default function ChatWindow({
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">
                 AI
               </span>
-              <div className="max-w-[80%] space-y-2">
-                <p className="whitespace-pre-wrap rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-4 py-2.5 text-sm leading-relaxed text-slate-800">
+              <div className="min-w-0 max-w-[85%] space-y-2 sm:max-w-[80%]">
+                <p className="whitespace-pre-wrap break-words rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-4 py-2.5 text-sm leading-relaxed text-slate-800">
                   {message.content}
                 </p>
                 {message.citations.length > 0 && (
@@ -130,13 +130,15 @@ export default function ChatWindow({
         <div ref={bottomRef} />
       </div>
 
-      {/* Question box */}
-      <div className="border-t border-slate-200 bg-white px-6 py-4">
+      {/* Question box (extra bottom space on iPhones, for the home bar) */}
+      <div className="border-t border-slate-200 bg-white px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4">
         {error && (
           <p role="alert" className="mb-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
             {error}
           </p>
         )}
+        {/* Why asking is off right now (shown here, not as a placeholder, so it fits on phones) */}
+        {disabledReason && <p className="mb-2 text-sm text-slate-500">{disabledReason}</p>}
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -157,13 +159,13 @@ export default function ChatWindow({
             rows={1}
             maxLength={1000}
             disabled={Boolean(disabledReason)}
-            placeholder={disabledReason ?? "Ask a question… (Enter to send)"}
-            className="max-h-40 min-h-[42px] flex-1 resize-y rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50"
+            placeholder="Ask a question…"
+            className="max-h-40 min-h-[44px] min-w-0 flex-1 resize-none rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:resize-y sm:text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50"
           />
           <button
             type="submit"
             disabled={!question.trim() || thinking || Boolean(disabledReason)}
-            className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="min-h-[44px] rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
           >
             Ask
           </button>

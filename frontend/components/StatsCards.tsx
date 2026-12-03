@@ -31,11 +31,11 @@ export default function StatsCards() {
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <div className="grid grid-cols-3 gap-2 sm:gap-4">
       {cards.map((card) => (
-        <div key={card.label} className="rounded-2xl border border-slate-200 bg-white p-5">
-          <p className="text-sm text-slate-500">{card.label}</p>
-          <p className="mt-1 text-3xl font-semibold text-slate-900">{card.value ?? "–"}</p>
+        <div key={card.label} className="rounded-2xl border border-slate-200 bg-white p-3 sm:p-5">
+          <p className="text-xs text-slate-500 sm:text-sm">{card.label}</p>
+          <p className="mt-1 text-2xl font-semibold sm:text-3xl text-slate-900">{card.value ?? "–"}</p>
         </div>
       ))}
     </div>
