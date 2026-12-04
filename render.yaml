@@ -2,10 +2,12 @@
 # Render reads this file when you click New -> Blueprint and pick this repository.
 services:
   - type: web
-    name: documind-api
+    name: documind-api-us # new service in Oregon (the old Singapore one couldn't use Gemini)
     runtime: docker
     plan: free # 0.1 CPU, 512 MB memory; sleeps after 15 minutes without visitors
-    region: singapore # same area as the Neon database (ap-southeast-1); can't be changed later
+    # US region: Gemini's free API refuses requests from the Singapore region
+    # ("User location is not supported"). Can't be changed later.
+    region: oregon
     rootDir: backend # Render only redeploys when files in backend/ change
     dockerfilePath: ./Dockerfile
     dockerContext: .

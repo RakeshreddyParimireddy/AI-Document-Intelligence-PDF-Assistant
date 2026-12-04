@@ -251,7 +251,7 @@ The test also explains the numbers in the code. `embeddings.py` notes that embed
 - **Backend → Render**, set up by `render.yaml` (a "Blueprint"):
   - `runtime: docker`: Render builds `backend/Dockerfile`.
   - `plan: free`: **512 MB memory, 0.1 CPU**. The server sleeps after 15 minutes without visitors, so the first request afterwards takes 30–60 seconds.
-  - `region: singapore`: the same area as Neon, so database calls are fast.
+  - `region: oregon`: a US region. Gemini's free API refuses requests from Render's Singapore region ("User location is not supported"), so the backend runs in the US even though Neon is in Singapore. Database calls are a little slower, but the AI works.
   - `healthCheckPath: /api/health`: Render checks that the app is alive.
   - Secrets (`DATABASE_URL`, `LLM_API_KEY`, `CORS_ORIGINS`) are typed into Render's dashboard and never stored in git. Render generates `JWT_SECRET` itself.
   - The Dockerfile downloads the embedding model **at build time** and runs the app as a normal (non-root) user. Render tells the app which port to use through `$PORT`.

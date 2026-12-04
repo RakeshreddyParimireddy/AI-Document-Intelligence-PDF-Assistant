@@ -41,13 +41,17 @@ settings), so Render sets most things up by itself.
    | US East (Ohio) | `ohio` |
    | US East (N. Virginia) | `virginia` |
    | Europe (Frankfurt, London) | `frankfurt` |
-   | Asia Pacific (Singapore, Sydney, Mumbai…) | `singapore` |
+   | Asia Pacific (Singapore, Sydney, Mumbai…) | `oregon` (see the warning below) |
+
+   ⚠️ **Using Gemini? Pick a US or Europe region.** Gemini's free API refuses requests from Render's
+   `singapore` region with *"User location is not supported for the API use"*. This project's database
+   is in Neon Singapore, but the backend runs in `oregon`: requests are a little slower, but the AI works.
 
    If you change it, commit and push before the next step.
 2. Sign up at **render.com** with your GitHub account.
 3. In the Render dashboard click **New → Blueprint**, connect GitHub if asked, and pick this repository
    (if it isn't listed, click *Configure GitHub* and give Render access to it).
-4. Render reads `render.yaml` and shows the service **documind-api**. Give the Blueprint a name (e.g. `documind`)
+4. Render reads `render.yaml` and shows the service **documind-api-us**. Give the Blueprint a name (e.g. `documind`)
    and fill in the values it asks for:
 
    | Name | Value |
@@ -63,7 +67,7 @@ settings), so Render sets most things up by itself.
    click **Create API key**, and copy it with the **Copy key** button. No card needed.
    New keys are "auth keys" starting with `AQ.` (older keys start with `AIza`); both work.
 5. Click **Deploy Blueprint**. Open the service to watch the **Logs**; the first build takes ~5 minutes.
-6. Check it: at the top of the service page is its address, 📋 like `https://documind-api.onrender.com`
+6. Check it: at the top of the service page is its address, 📋 like `https://documind-api-us.onrender.com`
    (Render may add letters if the name is taken). Open `<that address>/api/health`
    → `{"status":"ok","database":"connected","pgvector":true}`. This is your **backend URL**.
 
@@ -75,7 +79,7 @@ From now on, every push to `main` that changes `backend/` is deployed automatica
 2. **Add New → Project** → import this repository.
 3. Set **Root Directory** to `frontend` (click Edit). Framework: Next.js (detected automatically).
 4. Under **Environment Variables** add:
-   `NEXT_PUBLIC_API_URL` = 📋 your backend URL from step 2 (e.g. `https://documind-api.onrender.com`)
+   `NEXT_PUBLIC_API_URL` = 📋 your backend URL from step 2 (e.g. `https://documind-api-us.onrender.com`)
 5. Click **Deploy**. When it's done you get 📋 your **live link**, like `https://documind-xxxx.vercel.app`.
 
 Vercel redeploys the frontend by itself on every push to `main`.
@@ -126,5 +130,8 @@ wait for **Ready** → ask *"What is the total amount due?"* → you should get 
 | Deploy failed on Render | Open the service's **Logs** / **Events** — the last red lines say why. |
 | A push didn't deploy | Render waits for the GitHub CI checks to pass, and only deploys changes in `backend/`. Check the **Actions** tab on GitHub. |
 | Answers say "The AI isn't set up on this server yet" | Add `LLM_API_KEY` in Render → Environment. |
-| Answers say "The AI service failed" | The key may be wrong, or the model name invalid: check `LLM_API_KEY` (and `LLM_MODEL`, if you set one) and the Render **Logs**. |
+| Answers say "The AI isn't set up correctly… API key was rejected" | `LLM_API_KEY` in Render is wrong: paste only the key (Gemini keys start with `AIza`), save, and wait for the redeploy. |
+| Answers say "…model … was not found" | Remove `LLM_MODEL` in Render → Environment (or set a valid model name). |
+| Answers say "User location is not supported" | Gemini doesn't accept requests from the server's region. Create the backend in a US/Europe region (see Step 2, Region). |
+| Answers say "The AI service failed (…)" | The text in brackets is Google's/Anthropic's reason. Also check the Render **Logs**. |
 | Deploy fails with "LLM_MODEL=… doesn't match LLM_PROVIDER=…" | Remove `LLM_MODEL` (or set a model of the chosen provider). |

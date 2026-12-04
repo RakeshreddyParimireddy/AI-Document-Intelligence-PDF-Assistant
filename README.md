@@ -178,7 +178,7 @@ On every push, GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)):
 
 ## Deploy
 
-Live now: frontend on **Vercel** (Next.js), backend on **Render** (free Docker web service, Singapore), database on **Neon** (free PostgreSQL + pgvector, Singapore), AI by **Gemini** (free tier) — total cost **$0/month**.
+Live now: frontend on **Vercel** (Next.js), backend on **Render** (free Docker web service, Oregon), database on **Neon** (free PostgreSQL + pgvector, Singapore), AI by **Gemini** (free tier) — total cost **$0/month**.
 
 Step-by-step guide to deploy your own copy: [DEPLOY.md](DEPLOY.md).
 
