@@ -5,7 +5,7 @@
 Upload PDFs and **chat with them**: ask questions and get answers with **page-level citations**,
 generate **summaries with key points**, and **extract structured data** (dates, names, amounts) into a table you can download as CSV — across one document or many.
 
-**🔗 Live demo: [ai-document-intelligence-pdf-assist.vercel.app](https://ai-document-intelligence-pdf-assist.vercel.app)** · API docs: [documind-api-9wg6.onrender.com/docs](https://documind-api-9wg6.onrender.com/docs)
+**🔗 Live demo: [ai-document-intelligence-pdf-assist.vercel.app](https://ai-document-intelligence-pdf-assist.vercel.app)** · API docs: [documind-api-us.onrender.com/docs](https://documind-api-us.onrender.com/docs)
 
 <!-- Add when ready:  **🎬 Demo video:** <link>
 ![Document workspace: chat with citations and the source panel](docs/screenshots/chat.png) -->
